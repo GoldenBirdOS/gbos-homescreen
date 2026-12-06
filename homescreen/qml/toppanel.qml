@@ -47,6 +47,7 @@ Window {
 
             Text {
                 id: notificationtext
+                font.family: 'Space Mono'
                 font.pixelSize: 25
                 anchors.left: notificationIcon.right
                 anchors.leftMargin: 5

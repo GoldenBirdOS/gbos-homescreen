@@ -22,6 +22,7 @@ import QtGraphicalEffects 1.0
 MouseArea {
     id: root
     property string name: 'Home'
+    property string iconName: name.toLowerCase()
     property bool active: false
     Item {
         id: icon
@@ -30,13 +31,13 @@ MouseArea {
         Image {
             id: inactiveIcon
             anchors.fill: parent
-            source: './images/Shortcut/%1.svg'.arg(root.name.toLowerCase())
+            source: './images/Shortcut/%1.svg'.arg(root.iconName)
             fillMode: Image.PreserveAspectFit
         }
         Image {
             id: activeIcon
             anchors.fill: parent
-            source: './images/Shortcut/%1_active.svg'.arg(root.name.toLowerCase())
+            source: './images/Shortcut/%1_active.svg'.arg(root.iconName)
             fillMode: Image.PreserveAspectFit
             opacity: 0.0
         }
@@ -50,8 +51,9 @@ MouseArea {
     Label {
         id: name
         width: root.width - 10
-        font.pixelSize: 15
-        font.letterSpacing: 5
+        font.family: 'Audiowide'
+        font.pixelSize: root.name.length > 8 ? 11 : 15
+        font.letterSpacing: root.name.length > 8 ? 1 : 5
         // wrapMode: Text.WordWrap
         anchors.centerIn: icon
         anchors.verticalCenterOffset: icon.height * 0.2

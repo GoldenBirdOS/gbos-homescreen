@@ -31,6 +31,7 @@ Window {
         Text {
             id: bottomText
             anchors.centerIn: parent
+            font.family: 'Space Mono'
             font.pixelSize: 25
             font.letterSpacing: 5
             horizontalAlignment: Text.AlignHCenter

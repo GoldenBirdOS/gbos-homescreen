@@ -40,7 +40,7 @@ Image {
             }
             Label {
                 text: 'Come Together - The Beatles'
-                font.family: 'Roboto'
+                font.family: 'Audiowide'
                 font.pixelSize: 32
                 color: 'white'
             }
@@ -67,7 +67,7 @@ Image {
 
             Label {
                 text: '2:12/4:19'
-                font.family: 'Roboto'
+                font.family: 'Space Mono'
                 font.pixelSize: 20
             }
             Image {

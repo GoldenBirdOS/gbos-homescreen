@@ -29,21 +29,37 @@ Item {
             appid: 'launcher'
             name: 'launcher'
             application: 'launcher@0.1'
+            iconName: 'launcher'
         }
         ListElement {
             appid: 'mediaplayer'
             name: 'MediaPlayer'
             application: 'mediaplayer@0.1'
+            iconName: 'mediaplayer'
         }
         ListElement {
             appid: 'hvac'
             name: 'HVAC'
             application: 'hvac@0.1'
+            iconName: 'hvac'
         }
         ListElement {
             appid: 'navigation'
             name: 'Navigation'
             application: 'navigation@0.1'
+            iconName: 'navigation'
+        }
+        ListElement {
+            appid: 'solar-track'
+            name: 'Solar Track'
+            application: 'solar-track'
+            iconName: 'solar-track'
+        }
+        ListElement {
+            appid: 'sol-range'
+            name: 'Sol-Range'
+            application: 'sol-range'
+            iconName: 'sol-range'
         }
     }
 
@@ -58,6 +74,7 @@ Item {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 name: model.name
+                iconName: model.iconName
                 active: model.name === launcher.current
                 onClicked: {
                     console.log("Activating: " + model.appid)

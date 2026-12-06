@@ -38,6 +38,7 @@ Item {
                         style: Text.Outline
                         styleColor: 'red'
                         color: 'transparent'
+                        font.family: 'Audiowide'
                         font.pixelSize: 125
                         anchors.centerIn: parent
                         anchors.horizontalCenterOffset: model.index / 3 - 1
@@ -61,6 +62,7 @@ Item {
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.margins: 20
+            font.family: 'Audiowide'
             font.pixelSize: 25
             font.letterSpacing: 5
             wrapMode: Text.WordWrap

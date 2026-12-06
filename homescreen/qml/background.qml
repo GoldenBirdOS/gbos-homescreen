@@ -10,6 +10,7 @@ Window {
 
     Image {
         anchors.fill: parent
-        source: './images/AGL_HMI_Blue_Background_NoCar-01.png'
+        source: './images/retro-background.svg'
+        fillMode: Image.PreserveAspectCrop
     }
 }

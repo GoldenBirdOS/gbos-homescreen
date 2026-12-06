@@ -1,5 +1,7 @@
 <RCC>
     <qresource prefix="/">
+        <file>fonts/Audiowide-Regular.ttf</file>
+        <file>fonts/SpaceMono-Regular.ttf</file>
         <file>MediaArea.qml</file>
         <file>MediaAreaBlank.qml</file>
         <file>MediaAreaMusic.qml</file>

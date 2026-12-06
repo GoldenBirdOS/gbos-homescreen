@@ -19,6 +19,7 @@
 #include <QCommandLineParser>
 #include <QtCore/QUrlQuery>
 #include <QtGui/QGuiApplication>
+#include <QtGui/QFontDatabase>
 #include <QtQml/QQmlApplicationEngine>
 #include <QtQml/QQmlContext>
 #include <QtQml/QQmlComponent>
@@ -41,6 +42,17 @@
 #include "wayland-agl-shell-client-protocol.h"
 #include "wayland-agl-shell-desktop-client-protocol.h"
 #include "shell.h"
+
+static void
+load_application_font(const QString &resource_path, const QString &family_name)
+{
+	int font_id = QFontDatabase::addApplicationFont(resource_path);
+	if (font_id < 0 ||
+	    !QFontDatabase::applicationFontFamilies(font_id).contains(
+		    family_name, Qt::CaseInsensitive))
+		qFatal("Failed to load font %s from %s",
+		       qPrintable(family_name), qPrintable(resource_path));
+}
 
 struct shell_data {
 	struct agl_shell *shell;
@@ -250,6 +262,10 @@ int main(int argc, char *argv[])
     setenv("QT_QPA_PLATFORM", "wayland", 1);
     setenv("QT_QUICK_CONTROLS_STYLE", "AGL", 1);
     QGuiApplication a(argc, argv);
+    load_application_font(QStringLiteral(":/fonts/Audiowide-Regular.ttf"),
+                          QStringLiteral("Audiowide"));
+    load_application_font(QStringLiteral(":/fonts/SpaceMono-Regular.ttf"),
+                          QStringLiteral("Space Mono"));
     const char *screen_name;
     bool is_demo_val = false;
     struct shell_data shell_data = { nullptr, nullptr };

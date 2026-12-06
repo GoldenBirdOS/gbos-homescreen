@@ -70,7 +70,7 @@ Item {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                     text: Qt.formatDate(now, 'dddd').toUpperCase()
-                    font.family: 'Roboto'
+                    font.family: 'Space Mono'
                     font.pixelSize: 13
                     color: 'white'
                     verticalAlignment:  Text.AlignVCenter
@@ -87,7 +87,7 @@ Item {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                     text: Qt.formatTime(now, 'h:mm ap').toUpperCase()
-                    font.family: 'Roboto'
+                    font.family: 'Space Mono'
                     font.pixelSize: 40
                     color: 'white'
                     horizontalAlignment:  Text.AlignHCenter
@@ -105,7 +105,7 @@ Item {
                         id: temperature_item
                         text: '64°F'
                         color: 'white'
-                        font.family: 'Helvetica'
+                        font.family: 'Space Mono'
                         font.pixelSize: 32
                     }
                 }

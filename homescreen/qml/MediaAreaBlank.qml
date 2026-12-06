@@ -38,10 +38,58 @@ Image {
         onClicked: enableVolumeDisplay()
     }
 
-    Image {
+    Item {
         id: logo_image
         anchors.centerIn: parent
-        source: './images/Utility_Logo_Grey-01.svg'
+        width: 280
+        height: 172
+
+        Column {
+            width: parent.width
+            anchors.centerIn: parent
+            spacing: 8
+
+            Rectangle {
+                width: 64
+                height: 64
+                radius: 32
+                anchors.horizontalCenter: parent.horizontalCenter
+                border.color: "#79f5ff"
+                border.width: 1
+                gradient: Gradient {
+                    GradientStop { position: 0.0; color: "#e347bd" }
+                    GradientStop { position: 1.0; color: "#167ba8" }
+                }
+
+                Text {
+                    anchors.centerIn: parent
+                    text: "G"
+                    color: "white"
+                    font.family: "Audiowide"
+                    font.pixelSize: 36
+                }
+            }
+
+            Text {
+                width: parent.width
+                horizontalAlignment: Text.AlignHCenter
+                text: "GBOS"
+                color: "#f4fbff"
+                font.family: "Audiowide"
+                font.pixelSize: 30
+                font.letterSpacing: 6
+            }
+
+            Text {
+                width: parent.width
+                horizontalAlignment: Text.AlignHCenter
+                text: "GoldenBird OS"
+                color: "#73efff"
+                font.family: "Space Mono"
+                font.pixelSize: 14
+                font.letterSpacing: 1
+            }
+        }
     }
 
     Timer {
@@ -80,6 +128,7 @@ Image {
         visible: false
 
         Label {
+            font.family: 'Audiowide'
             font.pixelSize: 36
             anchors.horizontalCenter: parent.horizontalCenter
             color: "white"
@@ -92,6 +141,7 @@ Image {
             anchors.margins: 20
             spacing: 20
             Label {
+                font.family: 'Space Mono'
                 font.pixelSize: 36
                 color: "white"
                 text: "0 %"
@@ -112,6 +162,7 @@ Image {
                 }
             }
             Label {
+                font.family: 'Space Mono'
                 font.pixelSize: 36
                 color: "white"
                 text: "100 %"
