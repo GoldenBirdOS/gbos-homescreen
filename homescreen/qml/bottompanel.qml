@@ -1,13 +1,14 @@
 import QtQuick 2.13
 import QtQuick.Window 2.13
+import GBOS.Ui 1.0
 
 Window {
     id: bottompanel
     width: Screen.width
-    height: 216
+    height: Screen.width > Screen.height ? 64 : 216
     flags: Qt.FramelessWindowHint
     visible: true
-    color: "#33363a"
+    color: Theme.background
 
     MediaArea {
     }
@@ -25,14 +26,14 @@ Window {
     Item {
         id: bottomInformation
         width: parent.width
-        height: 216
+        height: parent.height
         anchors.bottom: parent.bottom
         visible: false
         Text {
             id: bottomText
             anchors.centerIn: parent
             font.family: 'Space Mono'
-            font.pixelSize: 25
+            font.pixelSize: 18
             font.letterSpacing: 5
             horizontalAlignment: Text.AlignHCenter
             color: "white"

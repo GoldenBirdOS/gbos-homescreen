@@ -49,25 +49,13 @@ Item {
             application: 'navigation@0.1'
             iconName: 'navigation'
         }
-        ListElement {
-            appid: 'solar-track'
-            name: 'Solar Track'
-            application: 'solar-track'
-            iconName: 'solar-track'
-        }
-        ListElement {
-            appid: 'sol-range'
-            name: 'Sol-Range'
-            application: 'sol-range'
-            iconName: 'sol-range'
-        }
     }
 
     property int pid: -1
 
     RowLayout {
         anchors.fill: parent
-        spacing: 0
+        spacing: 12
         Repeater {
             model: applicationModel
             delegate: ShortcutIcon {
@@ -75,7 +63,7 @@ Item {
                 Layout.fillHeight: true
                 name: model.name
                 iconName: model.iconName
-                active: model.name === launcher.current
+                active: model.appid === launcher.current
                 onClicked: {
                     console.log("Activating: " + model.appid)
                     homescreenHandler.tapShortcut(model.appid)

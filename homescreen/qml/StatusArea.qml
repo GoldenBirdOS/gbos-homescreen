@@ -19,6 +19,7 @@
 import QtQuick 2.2
 import QtQuick.Layouts 1.1
 import HomeScreen 1.0
+import GBOS.Ui 1.0
 
 Item {
     id: root
@@ -27,7 +28,7 @@ Item {
 
     property date now: new Date
     Timer {
-        interval: 100; running: true; repeat: true;
+        interval: 1000; running: true; repeat: true;
         onTriggered: root.now = new Date
     }
 
@@ -57,71 +58,55 @@ Item {
 
     RowLayout {
         anchors.fill: parent
-        spacing: 0
+        spacing: 20
         Item {
             Layout.fillWidth: true
             Layout.fillHeight: true
-            Layout.preferredWidth: 295 - 76
             ColumnLayout {
                 anchors.fill: parent
-                anchors.margins: 40
-                spacing: 0
+                spacing: 4
                 Text {
                     Layout.fillWidth: true
-                    Layout.fillHeight: true
                     text: Qt.formatDate(now, 'dddd').toUpperCase()
                     font.family: 'Space Mono'
-                    font.pixelSize: 13
-                    color: 'white'
-                    verticalAlignment:  Text.AlignVCenter
-//                    Rectangle {
-//                        anchors.fill: parent
-//                        anchors.margins: 5
-//                        color: 'red'
-//                        border.color: 'blue'
-//                        border.width: 1
-//                        z: -1
-//                    }
+                    font.pixelSize: 10
+                    font.letterSpacing: 2
+                    color: Theme.muted
                 }
                 Text {
                     Layout.fillWidth: true
-                    Layout.fillHeight: true
                     text: Qt.formatTime(now, 'h:mm ap').toUpperCase()
                     font.family: 'Space Mono'
-                    font.pixelSize: 40
-                    color: 'white'
-                    horizontalAlignment:  Text.AlignHCenter
-                    verticalAlignment:  Text.AlignVCenter
-                }
-                RowLayout {
-                    Layout.fillWidth: true
-                    Layout.fillHeight: true
-                    Layout.preferredHeight: 20
-                    Image {
-                        id: condition_item
-                        source: './images/Weather/WeatherIcons_Rain-01.png'
-                    }
-                    Text {
-                        id: temperature_item
-                        text: '64°F'
-                        color: 'white'
-                        font.family: 'Space Mono'
-                        font.pixelSize: 32
-                    }
+                    font.pixelSize: 24
+                    color: Theme.text
                 }
             }
         }
-        ColumnLayout {
+        RowLayout {
+            spacing: 6
+            Image {
+                id: condition_item
+                Layout.preferredWidth: 28
+                Layout.preferredHeight: 28
+                fillMode: Image.PreserveAspectFit
+                source: ''
+            }
+            Text {
+                id: temperature_item
+                text: '--'
+                color: Theme.muted
+                font.family: 'Space Mono'
+                font.pixelSize: 18
+            }
+        }
+        RowLayout {
             id: icons
-            Layout.fillWidth: true
-            Layout.fillHeight: true
-            Layout.preferredWidth: 76
-            spacing: -10
+            spacing: 6
 
             Image {
                 id: bt_icon
-                Layout.preferredWidth: 77
-                Layout.preferredHeight: 73
+                Layout.preferredWidth: 30
+                Layout.preferredHeight: 30
                 source: connStatus ? './images/Status/HMI_Status_Bluetooth_On-01.png' : './images/Status/HMI_Status_Bluetooth_Inactive-01.png'
                 fillMode: Image.PreserveAspectFit
                 property string deviceName: "none"
@@ -137,8 +122,8 @@ Item {
             Repeater {
                 model: StatusBarModel { objectName: "statusBar" }
                 delegate: Image {
-                    Layout.preferredWidth: 77
-                    Layout.preferredHeight: 73
+                    Layout.preferredWidth: 30
+                    Layout.preferredHeight: 30
                     source: model.modelData
                     fillMode: Image.PreserveAspectFit
                 }

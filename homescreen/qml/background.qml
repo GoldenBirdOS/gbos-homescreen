@@ -1,5 +1,6 @@
 import QtQuick 2.13
 import QtQuick.Window 2.13
+import GBOS.Ui 1.0
 
 Window {
     id: background
@@ -7,10 +8,5 @@ Window {
     height: Screen.height
     flags: Qt.FramelessWindowHint
     visible: true
-
-    Image {
-        anchors.fill: parent
-        source: './images/retro-background.svg'
-        fillMode: Image.PreserveAspectCrop
-    }
+    color: Theme.background
 }

@@ -83,9 +83,6 @@ void HomescreenHandler::tapShortcut(QString application_id)
     }
 
 activate_app:
-    if (mp_launcher) {
-        mp_launcher->setCurrent(application_id);
-    }
     appStarted(application_id);
 }
 
@@ -112,6 +109,9 @@ void HomescreenHandler::addAppToStack(const QString& application_id)
 
 void HomescreenHandler::appStarted(const QString& application_id)
 {
+    if (mp_launcher)
+        mp_launcher->setCurrent(application_id);
+
     struct agl_shell *agl_shell = aglShell->shell.get();
     QPlatformNativeInterface *native = qApp->platformNativeInterface();
     struct wl_output *output = getWlOutput(native, qApp->screens().first());

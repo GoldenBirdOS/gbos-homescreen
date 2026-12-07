@@ -17,87 +17,45 @@
 
 import QtQuick 2.2
 import QtQuick.Controls 2.0
-import QtGraphicalEffects 1.0
+import GBOS.Ui 1.0
 
 MouseArea {
     id: root
     property string name: 'Home'
     property string iconName: name.toLowerCase()
     property bool active: false
-    Item {
+    hoverEnabled: true
+    cursorShape: Qt.PointingHandCursor
+    AppGlyph {
         id: icon
-        property real desaturation: 0
-        anchors.fill: parent
-        Image {
-            id: inactiveIcon
-            anchors.fill: parent
-            source: './images/Shortcut/%1.svg'.arg(root.iconName)
-            fillMode: Image.PreserveAspectFit
-        }
-        Image {
-            id: activeIcon
-            anchors.fill: parent
-            source: './images/Shortcut/%1_active.svg'.arg(root.iconName)
-            fillMode: Image.PreserveAspectFit
-            opacity: 0.0
-        }
-        layer.enabled: true
-        layer.effect: Desaturate {
-            id: desaturate
-            desaturation: icon.desaturation
-            cached: true
-        }
+        appId: root.iconName === "launcher" ? "dashboard" : root.iconName
+        ink: root.active || root.containsMouse ? Theme.accent : Theme.muted
+        width: 36
+        height: 36
+        anchors.left: parent.left
+        anchors.leftMargin: 14
+        anchors.verticalCenter: parent.verticalCenter
     }
     Label {
         id: name
-        width: root.width - 10
-        font.family: 'Audiowide'
-        font.pixelSize: root.name.length > 8 ? 11 : 15
-        font.letterSpacing: root.name.length > 8 ? 1 : 5
-        // wrapMode: Text.WordWrap
-        anchors.centerIn: icon
-        anchors.verticalCenterOffset: icon.height * 0.2
-        //anchors.horizontalCenter: parent.horizontalCenter
-        horizontalAlignment: Text.AlignHCenter
-        color: "white"
-        text: qsTr(model.name.toUpperCase())
+        width: root.width - icon.width - 38
+        font.family: Theme.bodyFont
+        font.pixelSize: 14
+        font.letterSpacing: 1
+        anchors.left: icon.right
+        anchors.leftMargin: 12
+        anchors.verticalCenter: parent.verticalCenter
+        horizontalAlignment: Text.AlignLeft
+        elide: Text.ElideRight
+        color: root.active || root.containsMouse ? Theme.accent : Theme.text
+        text: root.name.toUpperCase()
     }
-    states: [
-        State {
-            when: launcher.launching
-            PropertyChanges {
-                target: root
-                enabled: false
-            }
-            PropertyChanges {
-                target: icon
-                desaturation: 1.0
-            }
-        },
-        State {
-            when: root.active
-            PropertyChanges {
-                target: inactiveIcon
-                opacity: 0.0
-            }
-            PropertyChanges {
-                target: activeIcon
-                opacity: 1.0
-            }
-        }
-    ]
-
-    transitions: [
-        Transition {
-            NumberAnimation {
-                properties: 'opacity'
-                duration: 500
-                easing.type: Easing.OutExpo
-            }
-            NumberAnimation {
-                properties: 'desaturation'
-                duration: 250
-            }
-        }
-    ]
+    enabled: !launcher.launching
+    Rectangle {
+        anchors.bottom: parent.bottom
+        anchors.horizontalCenter: parent.horizontalCenter
+        width: parent.width - 28
+        height: 2
+        color: root.active ? Theme.accent : "transparent"
+    }
 }

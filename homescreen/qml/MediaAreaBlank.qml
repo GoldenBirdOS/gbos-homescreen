@@ -20,11 +20,18 @@ import QtQuick.Layouts 1.1
 import QtQuick.Controls 2.0
 import AGL.Demo.Controls 1.0
 import MasterVolume 1.0
+import GBOS.Ui 1.0
 
-Image {
+Rectangle {
     anchors.fill: parent
-    source: './images/Utility_Logo_Background-01.svg'
+    color: Theme.background
     property bool displayVolume: false;
+
+    Rectangle {
+        width: parent.width
+        height: 1
+        color: Theme.line
+    }
 
     MouseArea {
         anchors.fill: parent
@@ -40,54 +47,37 @@ Image {
 
     Item {
         id: logo_image
-        anchors.centerIn: parent
-        width: 280
-        height: 172
+        anchors.fill: parent
 
-        Column {
-            width: parent.width
-            anchors.centerIn: parent
-            spacing: 8
-
-            Rectangle {
-                width: 64
-                height: 64
-                radius: 32
-                anchors.horizontalCenter: parent.horizontalCenter
-                border.color: "#79f5ff"
-                border.width: 1
-                gradient: Gradient {
-                    GradientStop { position: 0.0; color: "#e347bd" }
-                    GradientStop { position: 1.0; color: "#167ba8" }
-                }
-
-                Text {
-                    anchors.centerIn: parent
-                    text: "G"
-                    color: "white"
-                    font.family: "Audiowide"
-                    font.pixelSize: 36
-                }
-            }
+        RowLayout {
+            anchors.fill: parent
+            anchors.leftMargin: 32
+            anchors.rightMargin: 32
+            spacing: 18
 
             Text {
-                width: parent.width
-                horizontalAlignment: Text.AlignHCenter
-                text: "GBOS"
-                color: "#f4fbff"
-                font.family: "Audiowide"
-                font.pixelSize: 30
-                font.letterSpacing: 6
-            }
-
-            Text {
-                width: parent.width
-                horizontalAlignment: Text.AlignHCenter
-                text: "GoldenBird OS"
-                color: "#73efff"
-                font.family: "Space Mono"
-                font.pixelSize: 14
+                text: "AGL / MARLIN 13.0.3"
+                color: Theme.muted
+                font.family: Theme.bodyFont
+                font.pixelSize: 12
                 font.letterSpacing: 1
+            }
+            Item { Layout.fillWidth: true }
+            Text {
+                text: Driver.enabled ? (Driver.error || (Driver.connected ? "DRIVER SIMULATION / VIRTUAL HARDWARE" : "DRIVER SIMULATOR OFFLINE")) : "DEVELOPMENT COCKPIT"
+                color: Driver.enabled && (!Driver.connected || Driver.error) ? Theme.warning : Theme.muted
+                font.family: Theme.bodyFont
+                font.pixelSize: 11
+                font.letterSpacing: 2
+                elide: Text.ElideRight
+                Layout.maximumWidth: 1100
+            }
+            Text {
+                text: "VOLUME"
+                color: Theme.accent
+                font.family: Theme.bodyFont
+                font.pixelSize: 11
+                font.letterSpacing: 2
             }
         }
     }
@@ -127,24 +117,16 @@ Image {
         anchors.centerIn: parent
         visible: false
 
-        Label {
-            font.family: 'Audiowide'
-            font.pixelSize: 36
-            anchors.horizontalCenter: parent.horizontalCenter
-            color: "white"
-            text: qsTr("Master Volume")
-        }
-
         RowLayout {
             anchors.fill: parent
             anchors.centerIn: parent
             anchors.margins: 20
             spacing: 20
             Label {
-                font.family: 'Space Mono'
-                font.pixelSize: 36
+                font.family: 'Audiowide'
+                font.pixelSize: 16
                 color: "white"
-                text: "0 %"
+                text: qsTr("Master Volume")
             }
             Slider {
                 id: slider
@@ -163,9 +145,9 @@ Image {
             }
             Label {
                 font.family: 'Space Mono'
-                font.pixelSize: 36
+                font.pixelSize: 16
                 color: "white"
-                text: "100 %"
+                text: Math.round(slider.value) + " %"
             }
         }
     }

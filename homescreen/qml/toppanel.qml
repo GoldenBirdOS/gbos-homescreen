@@ -1,13 +1,14 @@
 import QtQuick 2.13
 import QtQuick.Window 2.13
+import GBOS.Ui 1.0
 
 Window {
     id: toppanel
     width: Screen.width
-    height: 216
+    height: Screen.width > Screen.height ? 96 : 216
     flags: Qt.FramelessWindowHint
     visible: true
-    color: "#33363a"
+    color: Theme.background
 
     TopArea {
     }
@@ -25,8 +26,8 @@ Window {
         x: 0
         y: 0
         z: 1
-        width: 1280
-        height: 100
+        width: parent.width
+        height: parent.height
         opacity: 0.8
         visible: false
 
@@ -34,7 +35,7 @@ Window {
             width: parent.width
             height: parent.height
             anchors.fill: parent
-            color: "gray"
+            color: Theme.surface
             Image {
                 id: notificationIcon
                 width: 70
@@ -48,7 +49,7 @@ Window {
             Text {
                 id: notificationtext
                 font.family: 'Space Mono'
-                font.pixelSize: 25
+                font.pixelSize: 18
                 anchors.left: notificationIcon.right
                 anchors.leftMargin: 5
                 anchors.verticalCenter: parent.verticalCenter

@@ -18,16 +18,61 @@
 import QtQuick 2.2
 import QtQuick.Layouts 1.1
 import QtQuick.Controls 2.0
+import GBOS.Ui 1.0
 
-Image {
+Rectangle {
+    Connections {
+        target: VirtualPhone
+        onCallStateChanged: {
+            if (Driver.enabled && VirtualPhone.online && VirtualPhone.callState === "incoming")
+                homescreenHandler.tapShortcut("phone")
+        }
+    }
     anchors.fill: parent
-    source: './images/TopSection_NoText_NoIcons-01.svg'
-    //fillMode: Image.PreserveAspectCrop
-    fillMode: Image.Stretch
+    color: Theme.background
+
+    Rectangle {
+        anchors.bottom: parent.bottom
+        width: parent.width
+        height: 1
+        color: Theme.line
+    }
 
     RowLayout {
         anchors.fill: parent
-        spacing: 0
+        anchors.leftMargin: 32
+        anchors.rightMargin: 32
+        anchors.topMargin: 12
+        anchors.bottomMargin: 12
+        spacing: 36
+        RowLayout {
+            Layout.preferredWidth: 250
+            visible: parent.width > 1200
+            spacing: 14
+            Image {
+                Layout.preferredWidth: 70
+                Layout.preferredHeight: 48
+                source: Theme.logo
+                fillMode: Image.PreserveAspectFit
+            }
+            ColumnLayout {
+                spacing: 6
+                Text {
+                    text: "GBOS"
+                    color: Theme.text
+                    font.family: Theme.displayFont
+                    font.pixelSize: 22
+                    font.letterSpacing: 3
+                }
+                Text {
+                    text: "GOLDENBIRD OS"
+                    color: Theme.muted
+                    font.family: Theme.bodyFont
+                    font.pixelSize: 10
+                    font.letterSpacing: 2
+                }
+            }
+        }
         ShortcutArea {
             id: shortcutArea
             Layout.fillWidth: true
@@ -36,9 +81,8 @@ Image {
         }
         StatusArea {
             id: statusArea
-            Layout.fillWidth: true
+            Layout.preferredWidth: 390
             Layout.fillHeight: true
-            Layout.preferredWidth: 291
         }
     }
 /*
